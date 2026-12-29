@@ -75,3 +75,25 @@ footer { text-align: center; color: var(--muted); padding: 8px 0 32px; font-size
   section { border: 0; padding: 10px 0; margin: 0; break-inside: avoid; }
   .layout { display: block; }
 }
+
+/* Servo-easing enhancement: without JS the content remains fully visible. */
+html.servo-enabled { scroll-behavior: auto; }
+html.servo-enabled body { overflow-x: clip; }
+html.servo-motion .version { overflow: clip; }
+html.servo-motion [data-servo="pending"] { opacity: 0; }
+.servo-focus-target:focus:not(:focus-visible) { outline: none; }
+.servo-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; pointer-events: none; }
+.servo-progress-fill { height: 100%; width: 100%; background: #004C97; transform: scaleX(0); transform-origin: left center; }
+[dir="rtl"] .servo-progress-fill { transform-origin: right center; }
+.servo-dial-holder { position: absolute; top: 50%; inset-inline-end: calc(50% - min(520px, 50% - 20px)); transform: translateY(-50%); pointer-events: none; }
+header.hero { position: relative; }
+.servo-dial { display: block; width: 52px; height: 52px; }
+@media (max-width: 959px) { .servo-dial-holder { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html, html.servo-enabled { scroll-behavior: auto; }
+  html.servo-motion [data-servo] { opacity: 1 !important; transform: none !important; }
+}
+@media print {
+  .servo-progress, .servo-dial-holder { display: none; }
+  [data-servo] { opacity: 1 !important; transform: none !important; }
+}
